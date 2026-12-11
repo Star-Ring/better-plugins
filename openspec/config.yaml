@@ -1,0 +1,27 @@
+schema: spec-driven
+
+context: |
+  Language: zh-CN
+  All artifacts must be written in zh-CN.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: CodexHost 更好的插件（better-plugins, manifestVersion: 2）
+  Architecture: 纯前端、零 Node 后台进程（仅声明 web + page 入口）
+  Modules:
+  - shared/: 跨端纯 ESM 配置模型、归一化、双语文案、矢量图标与同源 Host RPC 封装（零外部依赖）
+  - web/: CH Web / CodexHost Desktop Shell 宿主注入（右侧栏插件同屏坞、左侧全局导航标识/折叠/排序、悬浮挂件静默、插件工作区顶栏整理）
+  - page/: Desktop & Web 跨端独立管理页（严格仅依赖 8 个 --cx-page-* 主题变量，支持左侧/顶栏/挂件/右侧坞配置与本地开发热重载及运行体检）
+  - scripts/: manifest.json 校验与根级 .zip 发行包打包脚本
+  - tests/: Node 原生 node:test 单元测试
+
+  Hard constraints:
+  - 绝不改写或侵入其他插件自身 UI；右侧栏使用独立 Shadow DOM 原样挂载目标插件的 manifest.page。
+  - 宿主 DOM 增强仅通过 api.dom.mark / api.dom.mount 与扩展样式表实现，不直接改写原生 React 元素的 inline style/class，也不搬动 React 子节点。
+  - 省略 settingsSchema，使 api.storage 可持久化结构化配置映射与排序数组，同时保持详情弹窗简洁。
+  - 禁用或卸载扩展时须 100% 清理所有 DOM 挂件、标记属性与事件监听，并保持零后台子进程。
+
+rules:
+  proposal:
+    - 明确列出本轮变更范围与不做的边界
+  tasks:
+    - 按模块拆分可执行清单，并包含单元测试、隔离实测与 ZIP 打包验收项
